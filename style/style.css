@@ -1,0 +1,440 @@
+:root {
+    --bg: #f6f0df;
+    --card: transparent;
+    --text: #2b2a33;
+    --muted: #7a776b;
+    --line: #b9b19a;
+    --hover: rgba(43, 42, 51, .07);
+    --accent: #b5483a;
+    --accent-d: #b5483a;
+    --dot: #c4b99b;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1.5 3.2L21.8 2.4M21.2 1.5L22.2 21.6M22.8 21L2.6 22.1M3.2 22.8L2.1 1.8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 28'%3E%3Cpath d='M3.2 15.4C4.6 16.2 6.8 18.6 9 22.8C10.6 17.2 16.8 8.6 27.4 2.4L28.8 1.8M4.8 14.8C6.4 17 8.4 19.2 9.6 21.6C13.6 14.4 19.4 8.4 26.2 4.6' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+}
+
+@media (prefers-color-scheme:dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #26242b;
+        --text: #ece6d3;
+        --muted: #a39e8c;
+        --line: #5d5a52;
+        --hover: rgba(255, 255, 255, .08);
+        --accent: #ef8a7a;
+        --accent-d: #ef8a7a;
+        --dot: #4a4753;
+        color-scheme: dark
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg: #26242b;
+    --text: #ece6d3;
+    --muted: #a39e8c;
+    --line: #5d5a52;
+    --hover: rgba(255, 255, 255, .08);
+    --accent: #ef8a7a;
+    --accent-d: #ef8a7a;
+    --dot: #4a4753;
+    color-scheme: dark
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+    background: var(--bg)
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--dot) 1.3px, transparent 1.6px);
+    background-size: 22px 22px;
+    background-position: 11px 11px;
+    color: var(--text);
+    font: 400 17px/22px "Shantell Sans", "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+    min-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))
+}
+
+main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 44px 16px 88px
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    color: var(--muted)
+}
+
+button:hover {
+    background: var(--hover);
+    color: var(--text)
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent-d);
+    outline-offset: 1px
+}
+
+button svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.progress {
+    height: 66px;
+    margin-bottom: 22px;
+    margin-right: 64px
+}
+
+.progress.off,
+.progress.off svg {
+    color: var(--muted)
+}
+
+.prow {
+    display: flex;
+    justify-content: space-between;
+    height: 22px;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 22px
+}
+
+.progress svg {
+    display: block;
+    width: 100%;
+    height: 30px;
+    margin: 7px 0;
+    color: var(--text)
+}
+
+.add {
+    position: relative;
+    top: -4px;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    min-height: 30px;
+    margin: 22px 0 14px;
+    padding: 4px 4px 4px 6px
+}
+
+#addbtn {
+    width: 34px;
+    height: 34px;
+    margin: -6px 1px -6px -7px
+}
+
+#addbtn svg {
+    width: 30px;
+    height: 30px;
+    stroke-width: 2.2
+}
+
+.add input[type=text] {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: 400 18px/22px "Shantell Sans", cursive;
+    padding: 0;
+    height: 22px
+}
+
+.add input::placeholder {
+    color: var(--muted);
+    font-weight: 400
+}
+
+.add input[type=text]:focus-visible {
+    outline: 0
+}
+
+.tmin {
+    display: none;
+    align-items: flex-end;
+    gap: 4px;
+    color: var(--muted);
+    margin-bottom: -2px;
+    font-size: 22px;
+    line-height: 22px
+}
+
+.tmin.on {
+    display: inline-flex
+}
+
+.add .clock.on {
+    color: var(--accent-d)
+}
+
+.num {
+    width: 46px;
+    height: 26px;
+    border: 0;
+    border-bottom: 2px dashed var(--muted);
+    border-radius: 0;
+    background: none;
+    color: var(--text);
+    font: 700 24px/22px "Shantell Sans", cursive;
+    padding: 0 2px;
+    text-align: center;
+    -moz-appearance: textfield;
+    appearance: textfield
+}
+
+.num::-webkit-inner-spin-button,
+.num::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0
+}
+
+.spin {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    margin-bottom: -1px
+}
+
+.step {
+    width: 18px;
+    height: 12px;
+    border-radius: 3px;
+    padding: 0;
+    background: none
+}
+
+.step svg {
+    width: 16px;
+    height: 12px
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0
+}
+
+li {
+    position: relative;
+    top: -4px;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    min-height: 30px;
+    margin-bottom: 14px;
+    padding: 4px 4px 4px 6px;
+    border-radius: 6px;
+    user-select: none;
+    -webkit-user-select: none
+}
+
+li:hover {
+    background: var(--hover)
+}
+
+li.drag {
+    position: relative;
+    z-index: 5;
+    background: var(--bg);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .25)
+}
+
+.chk {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 0;
+    margin: 0 8px 1px 0;
+    flex: none;
+    cursor: pointer;
+    position: relative
+}
+
+.chk::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: var(--text);
+    pointer-events: none;
+    -webkit-mask: var(--box) no-repeat center/100% 100%;
+    mask: var(--box) no-repeat center/100% 100%
+}
+
+.chk:checked::before {
+    background: var(--muted)
+}
+
+.chk:checked::after {
+    content: "";
+    position: absolute;
+    left: -2px;
+    bottom: 0;
+    width: 26px;
+    height: 24px;
+    background: var(--accent);
+    pointer-events: none;
+    -webkit-mask: var(--tick) no-repeat center/contain;
+    mask: var(--tick) no-repeat center/contain
+}
+
+.txt {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 17px;
+    line-height: 22px;
+    cursor: text
+}
+
+li.done .txt {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    color: var(--muted)
+}
+
+.edit {
+    flex: 1;
+    min-width: 0;
+    height: 22px;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: 400 17px/22px "Shantell Sans", cursive;
+    padding: 0 4px;
+    margin: 0 -4px;
+    outline: 0;
+    user-select: text;
+    -webkit-user-select: text
+}
+
+.edit.t {
+    flex: none;
+    width: 84px;
+    height: 30px;
+    padding: 4px 14px;
+    margin: -4px -14px;
+    text-align: right;
+    font-size: 17px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums
+}
+
+.edit:focus-visible {
+    outline: 0
+}
+
+.edit::placeholder {
+    color: var(--muted);
+    font-weight: 400
+}
+
+.tm {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: none;
+    height: 30px;
+    color: var(--muted);
+    margin: -4px 0
+}
+
+.time {
+    font-variant-numeric: tabular-nums;
+    min-width: 56px;
+    text-align: right;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 22px;
+    cursor: text
+}
+
+li.run .time {
+    color: var(--accent-d)
+}
+
+li.done .tm {
+    opacity: .5
+}
+
+.act {
+    opacity: 0;
+    margin: -4px 0;
+    width: 28px;
+    border-radius: 8px
+}
+
+.act svg {
+    width: 28px;
+    height: 28px
+}
+
+.act.dup,
+.act.del {
+    margin-left: -6px
+}
+
+.toggle {
+    width: 28px;
+    border-radius: 8px
+}
+
+.add:not(.adding) .nt {
+    display: none
+}
+
+.pad {
+    width: 52px;
+    flex: none
+}
+
+.add.adding .act {
+    opacity: 1
+}
+
+li:hover .act,
+.act:focus-visible {
+    opacity: 1
+}
+
+@media (hover:none) {
+    .act {
+        opacity: 1
+    }
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    margin-top: 48px;
+    font-size: 18px
+}

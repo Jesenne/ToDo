@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Список дел</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23f6f0df'/%3E%3Cpath%20d='M13%2017L50%2015M49%2011L51%2050M52%2049L15%2052M16%2053L13%2013'%20fill='none'%20stroke='%232b2a33'%20stroke-width='4.5'%20stroke-linecap='round'/%3E%3Cpath%20d='M17%2033C21%2036%2025%2041%2029%2049C34%2033%2044%2018%2059%209'%20fill='none'%20stroke='%23b5483a'%20stroke-width='5.5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style/style.css">
+</head>
+
+<body>
+  <main>
+    <div class="progress" id="progress">
+      <div class="prow"><span id="plabel"></span><span id="ppct"></span></div><svg id="pbar" aria-hidden="true"></svg>
+    </div>
+    <form class="add" id="form" onsubmit="return false">
+      <button type="submit" id="addbtn" title="Добавить" aria-label="Добавить"></button>
+      <input type="text" id="new" placeholder="Новое дело…" autocomplete="off" aria-label="Новое дело">
+      <span class="tm nt" id="ntm"></span><span class="pad nt"></span>
+    </form>
+    <ul id="list"></ul>
+    <p class="empty" id="empty">Пока нет дел</p>
+  </main>
+  <script src="script/app.js"></script>
+</body>
+
+</html>
